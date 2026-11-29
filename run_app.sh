@@ -14,9 +14,15 @@ if [ -f "$SCRIPT_DIR/venv/bin/python" ]; then
 fi
 
 echo "Starting Pocket TTS Web UI..."
-"$PYTHON_CMD" -m uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+# Opens the browser once the server is ready (set POCKET_TTS_NO_BROWSER=1 to disable)
+"$PYTHON_CMD" "$SCRIPT_DIR/open_browser.py" http://localhost:8000 &
+BROWSER_PID=$!
 
-if [ $? -ne 0 ]; then
+"$PYTHON_CMD" -m uvicorn app:app --host localhost --port 8000 --reload
+EXIT_CODE=$?
+kill "$BROWSER_PID" 2>/dev/null
+
+if [ $EXIT_CODE -ne 0 ]; then
     echo
     echo "Failed to start the app. Make sure Python and the project dependencies are installed."
     exit 1

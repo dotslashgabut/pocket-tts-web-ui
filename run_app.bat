@@ -12,7 +12,9 @@ if exist "%~dp0venv\Scripts\python.exe" (
 )
 
 echo Starting Pocket TTS Web UI...
-"%PYTHON_CMD%" -m uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+rem Opens the browser once the server is ready (set POCKET_TTS_NO_BROWSER=1 to disable)
+start "" /b "%PYTHON_CMD%" "%~dp0open_browser.py" http://localhost:8000
+"%PYTHON_CMD%" -m uvicorn app:app --host localhost --port 8000 --reload
 if errorlevel 1 (
     echo.
     echo Failed to start the app. Make sure Python and the project dependencies are installed.
