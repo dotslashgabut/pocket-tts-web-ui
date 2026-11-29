@@ -16,7 +16,7 @@ from fastapi.staticfiles import StaticFiles
 # Global control flags
 abort_event = threading.Event()
 # The model is not thread-safe and generation settings live on the model instance,
-# so generations are serialised.
+# so generations are serialized.
 generation_lock = threading.Lock()
 
 MIN_TEMPERATURE, MAX_TEMPERATURE = 0.0, 2.0
