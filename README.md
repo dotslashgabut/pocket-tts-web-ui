@@ -16,7 +16,7 @@ A modern, offline-capable Web UI for [Kyutai's Pocket TTS](https://github.com/ky
 
 ## Prerequisites
 
-*   Python 3.10+
+*   Python >=3.11, <3.15
 *   Git
 
 
@@ -54,20 +54,26 @@ chmod +x setup_env.sh
 
 ## Setup (Models)
 
-To run offline, you need to download the model weights first.
+No separate download step is needed. The first time you start the app, Pocket TTS downloads the model and tokenizer from Hugging Face into the Hugging Face cache (`~/.cache/huggingface/hub`, or `%USERPROFILE%\.cache\huggingface\hub` on Windows). Each predefined voice is downloaded the first time you use it.
 
-**Windows:**
-Double-click `download_models.bat` or run:
-```cmd
-download_models.bat
-```
+### Running Offline
+Once the model and the voices you want have been downloaded (start the app online and generate once with each voice), you can run without an internet connection by setting `HF_HUB_OFFLINE=1`:
 
-**Linux / macOS:**
-Run the shell script:
-```bash
-chmod +x download_models.sh
-./download_models.sh
-```
+*   **Windows (cmd)**:
+    ```cmd
+    set HF_HUB_OFFLINE=1
+    run_app.bat
+    ```
+*   **Windows (PowerShell)**:
+    ```powershell
+    $env:HF_HUB_OFFLINE = "1"; .\run_app.bat
+    ```
+*   **Linux / macOS**:
+    ```bash
+    HF_HUB_OFFLINE=1 ./run_app.sh
+    ```
+
+Voices that were never downloaded will fail to load while offline.
 
 ### Voice Cloning Setup (Optional)
 To use the voice cloning feature, you need access to the restricted `kyutai/pocket-tts` model on Hugging Face.
@@ -80,16 +86,16 @@ To use the voice cloning feature, you need access to the restricted `kyutai/pock
     *   **Windows**:
         ```cmd
         venv\Scripts\activate
-        huggingface-cli login
+        hf auth login
         ```
     *   **Linux / macOS**:
         ```bash
         source venv/bin/activate
-        huggingface-cli login
+        hf auth login
         ```
     Paste your access token when prompted.
-5.  **Download Models**:
-    Run the download script again (`download_models.bat` or `./download_models.sh`). It will now detect your login and download the restricted `tts_b6369a24.safetensors`.
+5.  **Restart the App**:
+    Start the app again (online). It will detect your login and download the voice cloning model automatically.
 
 > **Note**: If you skip these steps, the application will still work using the default model, but the "Voice Cloning" feature will be disabled or use a fallback mechanism.
 
@@ -108,7 +114,9 @@ chmod +x run_app.sh
 ./run_app.sh
 ```
 
-Open your browser and navigate to: **[http://localhost:8000](http://localhost:8000)**
+The app opens in your default browser automatically once the server is ready (after the model has loaded). If it doesn't, navigate to: **[http://localhost:8000](http://localhost:8000)**
+
+To disable the automatic browser launch, set the environment variable `POCKET_TTS_NO_BROWSER=1`.
 
 ### Using Voice Cloning
 1.  Ensure you have completed the **Voice Cloning Setup** above.
@@ -121,9 +129,7 @@ Open your browser and navigate to: **[http://localhost:8000](http://localhost:80
 
 *   `app.py`: FastAPI backend server.
 *   `static/`: Frontend assets (HTML, CSS, JS).
-*   `models/`: Directory where models are downloaded.
-*   `pocket-tts-src/`: Local copy of the Pocket TTS library.
-*   `setup_offline_models.py`: Script to fetch models from Hugging Face.
+*   `open_browser.py`: Opens the Web UI in your browser once the server is ready.
 
 ## License
 
