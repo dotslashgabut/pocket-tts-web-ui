@@ -69,7 +69,13 @@
                         <summary>Advanced Options</summary>
                         <div class="advanced-grid">
                             <div class="input-group">
-                                <label for="seed-input">Seed</label>
+                                <div class="label-with-help">
+                                    <label for="seed-input">Seed</label>
+                                    <button type="button" class="help-btn" aria-label="Help for seed"
+                                        aria-expanded="false" aria-controls="seed-help" title="Help for seed">
+                                        ?
+                                    </button>
+                                </div>
                                 <div class="seed-input-wrapper">
                                     <input type="number" id="seed-input" placeholder="Random">
                                     <button id="random-seed-btn" class="icon-btn" title="Randomize Seed">
@@ -85,22 +91,49 @@
                                         </svg>
                                     </button>
                                 </div>
+                                <p class="help-text" id="seed-help" hidden>
+                                    Reuse the same seed with the same text, voice, temperature, and LSD steps to get
+                                    the same audio. Leave it blank for a different result each time, or use the dice
+                                    button to pick a seed.
+                                </p>
                             </div>
 
                             <div class="input-group">
                                 <div class="slider-header">
-                                    <label for="temp-input">Temperature</label>
-                                    <span id="temp-value">0.70</span>
+                                    <div class="label-with-help">
+                                        <label for="temp-input">Temperature</label>
+                                        <button type="button" class="help-btn" aria-label="Help for temperature"
+                                            aria-expanded="false" aria-controls="temperature-help"
+                                            title="Help for temperature">
+                                            ?
+                                        </button>
+                                    </div>
+                                    <span id="temp-value">0.30</span>
                                 </div>
-                                <input type="range" id="temp-input" min="0.0" max="1.0" step="0.01" value="0.7">
+                                <input type="range" id="temp-input" min="0.0" max="1.0" step="0.01" value="0.3">
+                                <p class="help-text" id="temperature-help" hidden>
+                                    Controls variation in the generated speech. Lower values are steadier; higher
+                                    values can sound more varied but may introduce mistakes. The model recommends 0.3.
+                                </p>
                             </div>
 
                             <div class="input-group">
                                 <div class="slider-header">
-                                    <label for="lsd-input">LSD Steps</label>
+                                    <div class="label-with-help">
+                                        <label for="lsd-input">LSD Steps</label>
+                                        <button type="button" class="help-btn" aria-label="Help for LSD steps"
+                                            aria-expanded="false" aria-controls="lsd-help"
+                                            title="Help for LSD steps">
+                                            ?
+                                        </button>
+                                    </div>
                                     <span id="lsd-value">1</span>
                                 </div>
                                 <input type="range" id="lsd-input" min="1" max="4" step="1" value="1">
+                                <p class="help-text" id="lsd-help" hidden>
+                                    Sets the number of Lagrangian Self-Distillation decoding steps. More steps may
+                                    improve quality but take longer; 1 is the default.
+                                </p>
                             </div>
                         </div>
                     </details>

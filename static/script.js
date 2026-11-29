@@ -165,6 +165,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         lsdValue.textContent = lsdInput.value;
     });
 
+    document.querySelectorAll('.help-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const helpText = document.getElementById(button.getAttribute('aria-controls'));
+            if (!helpText) return;
+
+            const expanded = button.getAttribute('aria-expanded') === 'true';
+            button.setAttribute('aria-expanded', String(!expanded));
+            helpText.hidden = expanded;
+        });
+    });
+
     // Random Seed Button
     randomSeedBtn.addEventListener('click', () => {
         // Generate random 32-bit integer (approx)
